@@ -4,7 +4,7 @@ import { Explorer } from "./Explorer";
 import stack from "./stack.svg";
 
 const repo = "https://github.com/TimMikeladze/relog";
-const docs = repo + "#readme";
+const docs = repo + "/blob/main/docs/reference.md";
 const start = "bunx relog.sh start";
 
 function Brand() {
@@ -23,9 +23,9 @@ function Header() {
 				<Brand />
 				<nav aria-label="Main">
 					<a className="how" href="#quickstart">
-						How it works
+						Quick start
 					</a>
-					<a href={docs}>Docs</a>
+					<a href={docs}>Reference</a>
 					<a href={repo} aria-label="GitHub">
 						<GitHubIcon />
 						<span>GitHub</span>
@@ -75,17 +75,17 @@ function Hero() {
 		<section className="hero">
 			<div className="intro">
 				<h1>
-					All your logs in
+					Search your logs
 					<br />
-					one SQLite file<span>.</span>
+					with SQLite<span>.</span>
 				</h1>
 				<p>
-					relog.sh is an open-source, self-hosted log server. Capture output from any app without
-					changing its code. Search logs live or query them with SQL.
+					Run your app through relog.sh to save stdout and stderr in SQLite. Watch new logs arrive
+					in your browser and query them on your own server.
 				</p>
 				<div className="actions">
 					<a className="button start" href="#quickstart">
-						Get started <ArrowDown size={18} />
+						Run locally <ArrowDown size={18} />
 					</a>
 					<Command text={start} />
 				</div>
@@ -97,34 +97,46 @@ function Hero() {
 
 const steps = [
 	{
-		title: "Start the server",
+		title: "Start relog.sh",
 		description: (
 			<>
-				Run this with <a href="https://bun.sh">Bun</a>. The server creates the database and opens
-				the log explorer at <code>localhost:3485</code>.
+				Run this with <a href="https://bun.sh">Bun</a> and leave the terminal open. The server
+				creates <code>~/.relog/relog.db</code> and opens{" "}
+				<a href="http://localhost:3485">localhost:3485</a>.
 			</>
 		),
 		command: start,
 	},
 	{
-		title: "Capture your app’s output",
+		title: "Log a failed payment",
 		description: (
 			<>
-				In another terminal, replace <code>bun run dev</code> with your usual command. relog.sh
-				sends stdout and stderr to the server and still prints both in your terminal.
+				In a second terminal, send one error. Open the new row in Explore to see the order ID and
+				the decline code.
+			</>
+		),
+		command: `bunx relog.sh send --service payments --level error --message "Payment failed" --meta '{"order_id":"abc","code":"CARD_DECLINED"}'`,
+	},
+	{
+		title: "Count errors by service",
+		description: (
+			<>
+				Paste this into Query. On a fresh database you’ll see one error for <code>payments</code>.
+			</>
+		),
+		query:
+			"SELECT service, COUNT(*) AS errors\nFROM logs\nWHERE level = 'error'\nGROUP BY service\nORDER BY errors DESC",
+	},
+	{
+		title: "Capture your own logs",
+		description: (
+			<>
+				Replace <code>bun run dev</code> with your app’s startup command. You’ll still see its
+				output in the terminal. Use the <a href={docs + "#cli"}>CLI</a> to follow logs from several
+				processes at once.
 			</>
 		),
 		command: "bunx relog.sh -- bun run dev",
-	},
-	{
-		title: "Find errors by service",
-		description: (
-			<>
-				Run this in the Query tab to count errors for each service. You can also search and tail
-				logs from the <a href={repo + "#cli"}>CLI</a>.
-			</>
-		),
-		query: "SELECT service, COUNT(*) AS errors\nFROM logs\nWHERE level = 'error'\nGROUP BY service",
 	},
 ];
 
@@ -132,10 +144,13 @@ function QuickStart() {
 	return (
 		<section id="quickstart" tabIndex={-1}>
 			<div>
-				<h2>Run it locally</h2>
-				<p>One process runs the server and the web UI. SQLite stores the logs on your machine.</p>
+				<h2>Log your first error</h2>
+				<p>
+					The sample logs above run in your browser. These commands write to a SQLite database on
+					your machine.
+				</p>
 				<a className="guide" href={repo + "#quick-start"}>
-					Read the quick start <ArrowUpRight size={17} />
+					See the terminal examples <ArrowUpRight size={17} />
 				</a>
 			</div>
 			<ol>
@@ -153,44 +168,53 @@ function QuickStart() {
 
 const questions = [
 	[
-		"Can I send structured logs?",
+		"How does relog.sh recognize errors?",
 		<>
-			Use the <a href={repo + "#client-sdk"}>TypeScript</a> or{" "}
-			<a href={repo + "#python-client"}>Python</a> client to attach fields like a user ID or request
-			duration. If you already use <a href={repo + "#opentelemetry-otlp"}>OpenTelemetry</a>, send
-			logs and traces to the server over OTLP/JSON.
+			The <a href={docs + "#wrapping-any-command"}>command wrapper</a> reads the level from JSON
+			logs and recognizes text like <code>[ERROR]</code>. For lines without a level, it treats
+			stdout as info and stderr as warn.
 		</>,
 	],
 	[
-		"How do I follow a request across services?",
+		"How do I add an order ID to a log?",
 		<>
-			Pass the same <code>trace_id</code> between services. Open Traces in the{" "}
-			<a href={repo + "#the-web-ui"}>web UI</a> to see the timing of each span and the logs it
-			produced.
+			Pass it as metadata with the <a href={docs + "#client-sdk"}>TypeScript</a> or{" "}
+			<a href={docs + "#python-client"}>Python</a> client. For example,{" "}
+			<code>{'log.info("Order created", { order_id: "abc" })'}</code> stores the ID alongside the
+			message.
 		</>,
 	],
 	[
-		"Can my coding agent search logs?",
+		"Where did a request spend its time?",
 		<>
-			Yes. Connect your editor to the <a href={repo + "#mcp-server"}>MCP server</a> with{" "}
-			<code>bunx relog.sh mcp</code>. Your agent can search for an error, look up its trace and run
-			read-only SQL.
+			Send spans over <a href={docs + "#opentelemetry-otlp"}>OTLP/JSON</a> or include trace and span
+			IDs in your logs. Open Traces to compare span durations across services and read the logs for
+			each span.
 		</>,
 	],
 	[
-		"What happens when the database grows?",
+		"How can my editor look up a failed request?",
 		<>
-			By default, relog.sh prunes old records based on a 30-day age limit and a 500 MB size limit.
-			You can <a href={repo + "#auto-prune--archival"}>change the limits or archive to S3</a> before
-			pruning.
+			Set <code>bunx relog.sh mcp</code> as the command in your editor’s{" "}
+			<a href={docs + "#mcp-server"}>MCP configuration</a>. Ask your agent to find the latest
+			payment error and return the order ID.
 		</>,
 	],
 	[
-		"What do I need to run it in production?",
+		"How long are logs kept?",
 		<>
-			Run the server with persistent storage for the SQLite file. Set API keys for ingest, read and
-			admin access before exposing it to the network. See the{" "}
-			<a href={repo + "#deploy"}>deployment guide</a> for Docker and Fly.io examples.
+			The server removes logs older than 30 days by default. It can remove them sooner if the
+			database grows past 500 MB. You can{" "}
+			<a href={docs + "#auto-prune--archival"}>change both limits or archive logs to S3</a> before
+			removal.
+		</>,
+	],
+	[
+		"How do I share a server with my team?",
+		<>
+			Mount persistent storage for <code>~/.relog</code> and configure API keys before allowing
+			network access. Give applications ingest keys and teammates read keys. See the{" "}
+			<a href={docs + "#deploy"}>Docker and Fly.io examples</a>.
 		</>,
 	],
 ] as const;
@@ -201,10 +225,17 @@ function App() {
 			<Header />
 			<main className="wrap">
 				<Hero />
-				<Explorer />
+				<div id="demo">
+					<h2>Find a failed payment</h2>
+					<p>
+						Search the sample logs for <code>CARD_DECLINED</code>. Open a result to see which order
+						failed.
+					</p>
+					<Explorer />
+				</div>
 				<QuickStart />
 				<section className="faq">
-					<h2>Common questions</h2>
+					<h2>Using relog.sh</h2>
 					<div>
 						{questions.map(([title, answer]) => (
 							<details key={title}>

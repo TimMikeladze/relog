@@ -40,7 +40,7 @@ export function Explorer() {
 			<div className="toolbar">
 				<h2 id="demo-title">
 					<SquareTerminal size={20} />
-					Log explorer
+					Sample logs
 				</h2>
 				<button
 					className="live"
@@ -68,7 +68,7 @@ export function Explorer() {
 						<Search size={16} />
 						<input
 							type="search"
-							placeholder="Search logs..."
+							placeholder="Try CARD_DECLINED"
 							aria-label="Search sample logs"
 							value={search}
 							onChange={(event) => {
@@ -118,7 +118,7 @@ export function Explorer() {
 			>
 				{rows.length === 0 && (
 					<p role="status">
-						No matching logs.{" "}
+						No sample logs match these filters.{" "}
 						<button
 							onClick={() => {
 								setLevel("");

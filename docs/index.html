@@ -4,10 +4,10 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<title>relog.sh | Self-hosted logging with SQLite</title>
+		<title>relog.sh | Self-hosted log search with SQLite</title>
 		<meta
 			name="description"
-			content="Collect logs from any application in one SQLite file. Search live logs, trace requests and run SQL queries on your own server."
+			content="Capture stdout and stderr in SQLite with relog.sh. Search live logs in your browser, follow requests across services and run SQL on your own server."
 		/>
 
 		<link rel="canonical" href="https://relog.sh" />
@@ -17,35 +17,31 @@
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://relog.sh" />
 		<meta property="og:locale" content="en_US" />
-		<meta property="og:title" content="relog.sh | Self-hosted logging with SQLite" />
+		<meta property="og:title" content="relog.sh | Self-hosted log search with SQLite" />
 		<meta
 			property="og:description"
-			content="Collect logs from any application in one SQLite file. Search live logs, trace requests and run SQL queries on your own server."
+			content="Capture stdout and stderr in SQLite with relog.sh. Search live logs in your browser, follow requests across services and run SQL on your own server."
 		/>
 		<meta property="og:site_name" content="relog.sh" />
 		<meta property="og:image" content="https://relog.sh/og.png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:type" content="image/png" />
-		<meta property="og:image:alt" content="relog.sh | Self-hosted logging with SQLite" />
+		<meta property="og:image:alt" content="relog.sh | Self-hosted log search with SQLite" />
 
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:site" content="@linesofcode" />
 		<meta name="twitter:creator" content="@linesofcode" />
-		<meta name="twitter:title" content="relog.sh | Self-hosted logging with SQLite" />
+		<meta name="twitter:title" content="relog.sh | Self-hosted log search with SQLite" />
 		<meta
 			name="twitter:description"
-			content="Collect logs from any application in one SQLite file. Search live logs, trace requests and run SQL queries on your own server."
+			content="Capture stdout and stderr in SQLite with relog.sh. Search live logs in your browser, follow requests across services and run SQL on your own server."
 		/>
 		<meta name="twitter:image" content="https://relog.sh/og.png" />
-		<meta name="twitter:image:alt" content="relog.sh | Self-hosted logging with SQLite" />
+		<meta name="twitter:image:alt" content="relog.sh | Self-hosted log search with SQLite" />
 
 		<!-- SEO -->
-		<meta
-			name="keywords"
-			content="bun logger, bun logging, typescript logger, structured logging, self-hosted logging, MCP server, AI agent logging, model context protocol, SQLite logger, real-time log streaming, Next.js logging, distributed tracing, open source observability, log aggregation, Datadog alternative, Logtail alternative, wide events, tail sampling"
-		/>
 		<meta name="author" content="Tim Mikeladze" />
 		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 		<meta name="color-scheme" content="light" />
@@ -64,7 +60,7 @@
 				"@type": "SoftwareApplication",
 				"name": "relog.sh",
 				"alternateName": ["relog", "bun logger", "typescript logger", "self-hosted logging"],
-				"description": "Collect logs from any application in one SQLite file. Search live logs, trace requests and run SQL queries on your own server.",
+				"description": "Capture stdout and stderr in SQLite with relog.sh. Search live logs in your browser, follow requests across services and run SQL on your own server.",
 				"url": "https://relog.sh",
 				"applicationCategory": "DeveloperApplication",
 				"applicationSubCategory": "Logging & Observability",
@@ -89,21 +85,12 @@
 				"programmingLanguage": ["TypeScript", "JavaScript"],
 				"runtimePlatform": "Bun",
 				"featureList": [
-					"Structured JSON logging with TypeScript SDK",
-					"SQLite-backed log storage with WAL mode",
-					"Real-time log streaming via SSE",
-					"Wide events with auto HTTP context capture",
-					"Tail sampling to keep errors and slow requests, sample the rest",
-					"Distributed tracing with trace_id and span_id",
-					"MCP server for AI agent integration (Claude Code, Cursor)",
-					"Drop-in Next.js console capture and request logging",
-					"CLI for tail, search, query, export, and prune",
-					"Read-only SQL queries against log database via DuckDB",
-					"Automatic batching with retry and exponential backoff",
-					"Project and branch tracking with git auto-detection",
-					"Role-based API key authentication with multiple keys per role",
-					"Browser logging with session tracking and proxy delivery",
-					"S3 and Parquet log archival with unified hot and cold queries"
+					"Capture stdout and stderr from a command",
+					"Search and tail logs in the browser or CLI",
+					"Query SQLite logs with read-only SQL",
+					"Inspect OpenTelemetry spans and logs",
+					"Build dashboards from SQL queries",
+					"Archive logs to S3 as Parquet"
 				]
 			}
 		</script>

@@ -785,3 +785,7 @@ footer .bar {
 		scroll-behavior: smooth;
 	}
 }
+
+#demo > p {
+	margin: 8px 0 20px;
+}
