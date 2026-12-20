@@ -1,0 +1,304 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-12-20T01:16:39.548Z",
+	"title": "Design System: relog.sh",
+	"extensions": {
+		"colorMeta": {
+			"paper": {
+				"role": "neutral",
+				"displayName": "Warm paper",
+				"tonalRamp": [
+					"oklch(15% 0.002 95.1)",
+					"oklch(26% 0.004 95.1)",
+					"oklch(38% 0.005 95.1)",
+					"oklch(49% 0.005 95.1)",
+					"oklch(61% 0.005 95.1)",
+					"oklch(72% 0.004 95.1)",
+					"oklch(84% 0.003 95.1)",
+					"oklch(95% 0.001 95.1)"
+				]
+			},
+			"ink": {
+				"role": "neutral",
+				"displayName": "Ink",
+				"tonalRamp": [
+					"oklch(15% 0.002 106.7)",
+					"oklch(26% 0.003 106.7)",
+					"oklch(38% 0.004 106.7)",
+					"oklch(49% 0.004 106.7)",
+					"oklch(61% 0.004 106.7)",
+					"oklch(72% 0.003 106.7)",
+					"oklch(84% 0.002 106.7)",
+					"oklch(95% 0.001 106.7)"
+				]
+			},
+			"muted": {
+				"role": "neutral",
+				"displayName": "Body copy",
+				"tonalRamp": [
+					"oklch(15% 0.004 106.7)",
+					"oklch(26% 0.006 106.7)",
+					"oklch(38% 0.007 106.7)",
+					"oklch(49% 0.008 106.7)",
+					"oklch(61% 0.008 106.7)",
+					"oklch(72% 0.006 106.7)",
+					"oklch(84% 0.004 106.7)",
+					"oklch(95% 0.001 106.7)"
+				]
+			},
+			"line": {
+				"role": "neutral",
+				"displayName": "Dividers",
+				"tonalRamp": [
+					"oklch(15% 0.004 106.6)",
+					"oklch(26% 0.007 106.6)",
+					"oklch(38% 0.009 106.6)",
+					"oklch(49% 0.009 106.6)",
+					"oklch(61% 0.009 106.6)",
+					"oklch(72% 0.007 106.6)",
+					"oklch(84% 0.005 106.6)",
+					"oklch(95% 0.001 106.6)"
+				]
+			},
+			"orange": {
+				"role": "primary",
+				"displayName": "Storage layer",
+				"tonalRamp": [
+					"oklch(15% 0.096 37.5)",
+					"oklch(26% 0.154 37.5)",
+					"oklch(38% 0.196 37.5)",
+					"oklch(49% 0.211 37.5)",
+					"oklch(61% 0.198 37.5)",
+					"oklch(72% 0.162 37.5)",
+					"oklch(84% 0.102 37.5)",
+					"oklch(95% 0.033 37.5)"
+				]
+			},
+			"start": {
+				"role": "primary",
+				"displayName": "Get started",
+				"tonalRamp": [
+					"oklch(15% 0.093 39.4)",
+					"oklch(26% 0.150 39.4)",
+					"oklch(38% 0.191 39.4)",
+					"oklch(49% 0.206 39.4)",
+					"oklch(61% 0.194 39.4)",
+					"oklch(72% 0.159 39.4)",
+					"oklch(84% 0.099 39.4)",
+					"oklch(95% 0.032 39.4)"
+				]
+			},
+			"command": {
+				"role": "neutral",
+				"displayName": "Command background",
+				"tonalRamp": [
+					"oklch(15% 0.003 97.4)",
+					"oklch(26% 0.005 97.4)",
+					"oklch(38% 0.006 97.4)",
+					"oklch(49% 0.007 97.4)",
+					"oklch(61% 0.006 97.4)",
+					"oklch(72% 0.005 97.4)",
+					"oklch(84% 0.003 97.4)",
+					"oklch(95% 0.001 97.4)"
+				]
+			},
+			"explorer": {
+				"role": "neutral",
+				"displayName": "Log explorer",
+				"tonalRamp": [
+					"oklch(15% 0.003 271.1)",
+					"oklch(26% 0.005 271.1)",
+					"oklch(38% 0.006 271.1)",
+					"oklch(49% 0.006 271.1)",
+					"oklch(61% 0.006 271.1)",
+					"oklch(72% 0.005 271.1)",
+					"oklch(84% 0.003 271.1)",
+					"oklch(95% 0.001 271.1)"
+				]
+			},
+			"field": {
+				"role": "neutral",
+				"displayName": "Search and filters",
+				"tonalRamp": [
+					"oklch(15% 0.003 274.6)",
+					"oklch(26% 0.006 274.6)",
+					"oklch(38% 0.007 274.6)",
+					"oklch(49% 0.008 274.6)",
+					"oklch(61% 0.007 274.6)",
+					"oklch(72% 0.006 274.6)",
+					"oklch(84% 0.004 274.6)",
+					"oklch(95% 0.001 274.6)"
+				]
+			},
+			"info": {
+				"role": "secondary",
+				"displayName": "Info",
+				"tonalRamp": [
+					"oklch(15% 0.053 254.2)",
+					"oklch(26% 0.085 254.2)",
+					"oklch(38% 0.109 254.2)",
+					"oklch(49% 0.117 254.2)",
+					"oklch(61% 0.110 254.2)",
+					"oklch(72% 0.090 254.2)",
+					"oklch(84% 0.056 254.2)",
+					"oklch(95% 0.018 254.2)"
+				]
+			},
+			"warn": {
+				"role": "secondary",
+				"displayName": "Warning",
+				"tonalRamp": [
+					"oklch(15% 0.059 73.1)",
+					"oklch(26% 0.094 73.1)",
+					"oklch(38% 0.120 73.1)",
+					"oklch(49% 0.130 73.1)",
+					"oklch(61% 0.122 73.1)",
+					"oklch(72% 0.100 73.1)",
+					"oklch(84% 0.062 73.1)",
+					"oklch(95% 0.020 73.1)"
+				]
+			},
+			"error": {
+				"role": "secondary",
+				"displayName": "Error",
+				"tonalRamp": [
+					"oklch(15% 0.070 26.6)",
+					"oklch(26% 0.112 26.6)",
+					"oklch(38% 0.143 26.6)",
+					"oklch(49% 0.154 26.6)",
+					"oklch(61% 0.145 26.6)",
+					"oklch(72% 0.119 26.6)",
+					"oklch(84% 0.074 26.6)",
+					"oklch(95% 0.024 26.6)"
+				]
+			},
+			"debug": {
+				"role": "secondary",
+				"displayName": "Debug",
+				"tonalRamp": [
+					"oklch(15% 0.054 293.3)",
+					"oklch(26% 0.087 293.3)",
+					"oklch(38% 0.110 293.3)",
+					"oklch(49% 0.119 293.3)",
+					"oklch(61% 0.112 293.3)",
+					"oklch(72% 0.091 293.3)",
+					"oklch(84% 0.057 293.3)",
+					"oklch(95% 0.019 293.3)"
+				]
+			}
+		},
+		"typographyMeta": {
+			"display": {
+				"displayName": "Display",
+				"purpose": "Storage headline"
+			},
+			"headline": {
+				"displayName": "Headline",
+				"purpose": "Section headings"
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "Quick start and FAQ paragraphs"
+			},
+			"command": {
+				"displayName": "Command",
+				"purpose": "Shell commands and SQL"
+			},
+			"entry": {
+				"displayName": "Entry",
+				"purpose": "Log records"
+			}
+		},
+		"shadows": [
+			{
+				"name": "explorer",
+				"value": "0 18px 36px -18px #27221859",
+				"purpose": "Separate the sample from the page."
+			},
+			{
+				"name": "field",
+				"value": "inset 0 0 0 1px #393a3f",
+				"purpose": "Outline search and level controls."
+			}
+		],
+		"motion": [
+			{
+				"name": "hover",
+				"value": "background-color 0.16s, color 0.16s",
+				"purpose": "Links, buttons and FAQ summaries."
+			}
+		],
+		"breakpoints": [
+			{
+				"name": "compact",
+				"value": "1080px"
+			},
+			{
+				"name": "tablet",
+				"value": "890px"
+			},
+			{
+				"name": "single-column",
+				"value": "740px"
+			},
+			{
+				"name": "compact-actions",
+				"value": "460px"
+			},
+			{
+				"name": "stacked-actions",
+				"value": "385px"
+			}
+		]
+	},
+	"components": [
+		{
+			"name": "Get started",
+			"kind": "button",
+			"refersTo": "start",
+			"description": "Jump to the local setup steps.",
+			"html": "<button class=\"ds-start\">Get started<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path></svg></button>",
+			"css": ".ds-start{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;cursor:pointer;transition:background-color .16s,color .16s;gap:12px;font:620 16px Geist,sans-serif;background:#ff601f;color:#171613;padding:0 21px;min-height:50px}.ds-start:hover{background:#ff783f;color:var(--ink,#191917)}.ds-start:focus-visible{outline:3px solid var(--orange,#fa5519);outline-offset:3px}"
+		},
+		{
+			"name": "Open app",
+			"kind": "button",
+			"refersTo": "open-app",
+			"description": "Header link to the web app.",
+			"html": "<button class=\"ds-app\">Open app<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></button>",
+			"css": ".ds-app{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;cursor:pointer;transition:background-color .16s,color .16s;gap:8px;font:560 14px Geist,sans-serif;background:var(--ink,#191917);color:white;padding:10px 16px}.ds-app:hover{background:#383834}.ds-app:focus-visible{outline:3px solid var(--orange,#fa5519);outline-offset:3px}"
+		},
+		{
+			"name": "Command",
+			"kind": "custom",
+			"refersTo": "command",
+			"description": "Copy the command without the prompt.",
+			"html": "<div class=\"ds-command\"><span aria-hidden=\"true\">$</span><code>bunx relog.sh start</code><button aria-label=\"Copy command\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path></svg></button></div>",
+			"css": ".ds-command{display:flex;align-items:center;gap:12px;min-height:50px;padding-left:16px;background:#f4f3ee;color:var(--ink,#191917);border:1px solid #d6d5ce;border-radius:8px;font:14px var(--mono,'Geist Mono',monospace)}.ds-command span{color:#696963;user-select:none}.ds-command code{font:inherit;overflow-wrap:anywhere}.ds-command button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;cursor:pointer;transition:background-color .16s,color .16s;margin-left:auto;align-self:stretch;flex:0 0 46px;background:none;color:var(--muted,#555550);border-radius:7px}.ds-command button:hover{background:#e9e8e2;color:var(--ink,#191917)}.ds-command button:focus-visible{outline:3px solid var(--orange,#fa5519);outline-offset:3px}"
+		},
+		{
+			"name": "Search logs",
+			"kind": "input",
+			"refersTo": "search",
+			"description": "Search sample records.",
+			"html": "<label class=\"ds-search\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg><input aria-label=\"Search sample logs\" type=\"search\" placeholder=\"Search logs...\"></label>",
+			"css": ".ds-search{display:inline-flex;align-items:center;gap:9px;background:#202125;box-shadow:inset 0 0 0 1px #393a3f;color:#a7a9b3;border-radius:7px;height:36px;padding:0 12px}.ds-search input{background:none;border:0;padding:0;outline:0;font:13px Geist,sans-serif;color:white;caret-color:#ff7947;width:200px;min-width:0}.ds-search input::placeholder{color:#a6a7ad}.ds-search:focus-within{outline:2px solid var(--orange,#fa5519)}"
+		},
+		{
+			"name": "Log levels",
+			"kind": "chip",
+			"refersTo": "level",
+			"description": "Severity labels on the explorer background.",
+			"html": "<div class=\"ds-levels\"><span style=\"color:#80b9ff\">info</span><span style=\"color:#ffbe65\">warn</span><span style=\"color:#ff8277\">error</span><span style=\"color:#bdabff\">debug</span></div>",
+			"css": ".ds-levels{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#151619}.ds-levels span{padding:0 7px;border-radius:4px;text-transform:uppercase;font:620 11px/20px var(--mono,'Geist Mono',monospace);background:color-mix(in srgb,currentColor 12%,transparent)}"
+		}
+	],
+	"narrative": {
+		"northStar": "",
+		"overview": "The exploded server diagram shows where the logs go. A dark, interactive sample sits below it on warm white paper.",
+		"keyCharacteristics": [],
+		"rules": [],
+		"dos": [],
+		"donts": []
+	}
+}

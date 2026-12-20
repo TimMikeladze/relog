@@ -1,45 +1,45 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<title>relog.sh — Structured Logging for the Agentic Era</title>
+		<title>relog.sh | Self-hosted logging with SQLite</title>
 		<meta
 			name="description"
-			content="Free, self-hosted log server for Bun and TypeScript. SQLite-backed with SQL queries, real-time streaming, MCP for AI agents, and Next.js integration."
+			content="Collect logs from any application in one SQLite file. Search live logs, trace requests and run SQL queries on your own server."
 		/>
 
 		<link rel="canonical" href="https://relog.sh" />
-		<meta name="theme-color" content="#09090b" />
+		<meta name="theme-color" content="#faf9f5" />
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://relog.sh" />
 		<meta property="og:locale" content="en_US" />
-		<meta property="og:title" content="relog.sh — Structured Logging for the Agentic Era" />
+		<meta property="og:title" content="relog.sh | Self-hosted logging with SQLite" />
 		<meta
 			property="og:description"
-			content="Free, self-hosted log server for Bun. Ship structured logs, query with SQL, stream in real-time, and let AI agents analyze everything via MCP."
+			content="Collect logs from any application in one SQLite file. Search live logs, trace requests and run SQL queries on your own server."
 		/>
 		<meta property="og:site_name" content="relog.sh" />
 		<meta property="og:image" content="https://relog.sh/og.png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:type" content="image/png" />
-		<meta property="og:image:alt" content="relog.sh — structured logging for the agentic era" />
+		<meta property="og:image:alt" content="relog.sh | Self-hosted logging with SQLite" />
 
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:site" content="@linesofcode" />
 		<meta name="twitter:creator" content="@linesofcode" />
-		<meta name="twitter:title" content="relog.sh — Structured Logging for the Agentic Era" />
+		<meta name="twitter:title" content="relog.sh | Self-hosted logging with SQLite" />
 		<meta
 			name="twitter:description"
-			content="Free, self-hosted log server for Bun. Ship structured logs, query with SQL, stream in real-time, and let AI agents analyze everything via MCP."
+			content="Collect logs from any application in one SQLite file. Search live logs, trace requests and run SQL queries on your own server."
 		/>
 		<meta name="twitter:image" content="https://relog.sh/og.png" />
-		<meta name="twitter:image:alt" content="relog.sh — structured logging for the agentic era" />
+		<meta name="twitter:image:alt" content="relog.sh | Self-hosted logging with SQLite" />
 
 		<!-- SEO -->
 		<meta
@@ -48,16 +48,8 @@
 		/>
 		<meta name="author" content="Tim Mikeladze" />
 		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-		<meta name="color-scheme" content="dark" />
+		<meta name="color-scheme" content="light" />
 		<meta name="format-detection" content="telephone=no" />
-
-		<!-- Fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-			rel="stylesheet"
-		/>
 
 		<!-- Icons & Manifest -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -72,7 +64,7 @@
 				"@type": "SoftwareApplication",
 				"name": "relog.sh",
 				"alternateName": ["relog", "bun logger", "typescript logger", "self-hosted logging"],
-				"description": "Free, self-hosted structured logging for Bun and TypeScript. SQLite-backed log server with SQL queries, real-time streaming, distributed tracing, wide events, tail sampling, Next.js integration, S3 archival, and MCP server for AI agent log analysis.",
+				"description": "Collect logs from any application in one SQLite file. Search live logs, trace requests and run SQL queries on your own server.",
 				"url": "https://relog.sh",
 				"applicationCategory": "DeveloperApplication",
 				"applicationSubCategory": "Logging & Observability",
@@ -101,7 +93,7 @@
 					"SQLite-backed log storage with WAL mode",
 					"Real-time log streaming via SSE",
 					"Wide events with auto HTTP context capture",
-					"Tail sampling — keep errors and slow requests, sample the rest",
+					"Tail sampling to keep errors and slow requests, sample the rest",
 					"Distributed tracing with trace_id and span_id",
 					"MCP server for AI agent integration (Claude Code, Cursor)",
 					"Drop-in Next.js console capture and request logging",
@@ -115,117 +107,8 @@
 				]
 			}
 		</script>
-
-		<!-- JSON-LD: FAQPage — must match visible FAQ in App.tsx -->
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "FAQPage",
-				"mainEntity": [
-					{
-						"@type": "Question",
-						"name": "Why not Datadog, Logtail, or Axiom?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "relog.sh is free, self-hosted, and MIT licensed. No per-GB ingestion fees, no third-party data sharing. Your logs stay on your infrastructure."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "How does relog.sh store logs?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "All logs are stored in a single SQLite file with WAL mode enabled for high write throughput. The schema is indexed by level, service, project, branch, trace ID, and timestamp. No Redis, PostgreSQL, or external databases required."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "What does the MCP server do?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "The built-in MCP (Model Context Protocol) server lets AI coding agents like Claude Code, Cursor, and any MCP client search, query, and analyze your application logs through natural tool use — including full-text search, SQL queries, stats, tailing, and trace context."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "How does archival work?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Archive old logs to S3 as Parquet files with a single CLI command. DuckDB transparently queries both hot logs in SQLite and cold logs in S3, so search and SQL work across your entire history without loading everything into memory. Works with AWS S3, Cloudflare R2, MinIO, and Backblaze B2."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "What are wide events?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Instead of scattering log lines through a request, build one event with all context and emit it at the end. Use .request(req) and .response(res) to auto-extract HTTP context. You get a single record with every key-value pair plus automatic duration tracking and level escalation."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "How does tail sampling work?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Set a sampleRate (0–1) on the logger. The sampling decision happens after the event completes, so errors, slow requests, and .keep()-marked events are always kept. Only normal, fast events are sampled. Sampled events include the sample_rate in metadata so you can extrapolate totals in queries."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "Does relog.sh support authentication?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Yes. Three hierarchical roles — ingest (write-only), read (search, query, stream), and admin (full access) — with Bearer token auth on all endpoints. Supports multiple API keys per role for multi-app environments."
-						}
-					}
-				]
-			}
-		</script>
-
-		<!-- JSON-LD: WebSite -->
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "WebSite",
-				"name": "relog.sh",
-				"url": "https://relog.sh",
-				"description": "Free, self-hosted structured logging for Bun and TypeScript"
-			}
-		</script>
-
-		<!-- JSON-LD: HowTo -->
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "HowTo",
-				"name": "How to add structured logging to a Bun or TypeScript app",
-				"description": "Install relog.sh and start collecting structured logs with SQL queries, real-time streaming, and AI agent integration in under 60 seconds.",
-				"step": [
-					{
-						"@type": "HowToStep",
-						"name": "Install relog.sh",
-						"text": "Run 'bun add relog.sh' to install the package."
-					},
-					{
-						"@type": "HowToStep",
-						"name": "Start the log server",
-						"text": "Run 'bunx relog.sh start' to start the SQLite-backed log server on port 3485."
-					},
-					{
-						"@type": "HowToStep",
-						"name": "Send logs from your application",
-						"text": "Import createLogger from 'relog.sh/client', create a logger instance with your server URL and service name, then call log.info(), log.warn(), log.error() with structured metadata."
-					},
-					{
-						"@type": "HowToStep",
-						"name": "Search and tail logs",
-						"text": "Use 'bunx relog.sh tail' to stream logs in real-time, or 'bunx relog.sh search' to filter by level, service, project, and time range."
-					}
-				]
-			}
-		</script>
 	</head>
-	<body class="bg-[#09090b] text-[#e4e4e7] antialiased">
+	<body>
 		<div id="root"></div>
 		<script type="module" src="/src/main.tsx"></script>
 	</body>
