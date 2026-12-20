@@ -1921,17 +1921,17 @@ cd relog
 bun install
 ```
 
-| Command              | Description                                     |
-| -------------------- | ----------------------------------------------- |
-| `bun run build`      | Build with bunup                                |
-| `bun run build:bin`  | Build a [standalone binary](#standalone-binary) |
-| `bun run dev`        | Run the server, sample data generator, web UI and landing page                             |
-| `bun test`           | Run tests                                       |
-| `bun test --watch`   | Run tests in watch mode                         |
-| `bun run lint`       | Run oxlint                                      |
-| `bun run format`     | Run oxfmt                                       |
-| `bun run type-check` | TypeScript type checking                        |
-| `bun run release`    | Bump version, commit, push, and tag             |
+| Command              | Description                                                    |
+| -------------------- | -------------------------------------------------------------- |
+| `bun run build`      | Build with bunup                                               |
+| `bun run build:bin`  | Build a [standalone binary](#standalone-binary)                |
+| `bun run dev`        | Run the server, sample data generator, web UI and landing page |
+| `bun test`           | Run tests                                                      |
+| `bun test --watch`   | Run tests in watch mode                                        |
+| `bun run lint`       | Run oxlint                                                     |
+| `bun run format`     | Run oxfmt                                                      |
+| `bun run type-check` | TypeScript type checking                                       |
+| `bun run release`    | Bump version, commit, push, and tag                            |
 
 ## License
 
